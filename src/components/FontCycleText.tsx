@@ -18,8 +18,8 @@ const FONTS = [
   "'Lobster', cursive",
 ];
 
-/** Hold time for each font: 0.2s apiece for 1s, then slowing down over 1s (250+330+420ms) to settle. */
-const STEPS = [200, 200, 200, 200, 200, 250, 330, 420];
+/** Hold time for each font: 0.1s apiece for 1s, then slowing down over 1s (140+190+270+400ms) to settle. Fonts repeat if there are more steps than fonts. */
+const STEPS = [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 140, 190, 270, 400];
 
 type Props = {
   text: string;
@@ -35,12 +35,12 @@ type Props = {
  */
 export function FontCycleText({ text, delay = 300, className }: Props) {
   const reduceMotion = useReducedMotion();
-  // 0..n-1 = showing FONTS[step], n = settled on the main font
-  const [step, setStep] = useState(reduceMotion ? FONTS.length : 0);
+  // 0..n-1 = cycling through fonts, n (STEPS.length) = settled on the main font
+  const [step, setStep] = useState(reduceMotion ? STEPS.length : 0);
 
   useEffect(() => {
     if (reduceMotion) {
-      setStep(FONTS.length);
+      setStep(STEPS.length);
       return;
     }
     setStep(0);
@@ -53,7 +53,7 @@ export function FontCycleText({ text, delay = 300, className }: Props) {
     return () => timers.forEach(clearTimeout);
   }, [text, delay, reduceMotion]);
 
-  const settled = step >= FONTS.length;
+  const settled = step >= STEPS.length;
 
   return (
     <span className={`relative inline-block ${className ?? ""}`}>
@@ -62,7 +62,7 @@ export function FontCycleText({ text, delay = 300, className }: Props) {
         <span
           aria-hidden
           className="absolute inset-0 flex items-center justify-center whitespace-nowrap"
-          style={{ fontFamily: FONTS[step], letterSpacing: "normal" }}
+          style={{ fontFamily: FONTS[step % FONTS.length], letterSpacing: "normal" }}
         >
           {text}
         </span>
