@@ -34,8 +34,13 @@ const config: Config = {
         aurora: "aurora 60s linear infinite",
         // GPU-friendly version of the aurora: slides a wide layer with transform instead of repainting a gradient.
         "aurora-slide": "aurora-slide 45s ease-in-out infinite alternate",
+        "fade-pulse": "fade-pulse 2.4s ease-in-out infinite",
       },
       keyframes: {
+        "fade-pulse": {
+          "0%, 100%": { opacity: "0.15" },
+          "50%": { opacity: "1" },
+        },
         "aurora-slide": {
           from: { transform: "translate3d(0,0,0)" },
           to: { transform: "translate3d(-50%,0,0)" },
