@@ -4,6 +4,7 @@ import { ArrowRight, FileText, Mail, MapPin } from "lucide-react";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { buttonVariants } from "@/components/ui/button";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { FontCycleText } from "@/components/FontCycleText";
 import { profile } from "@/data/portfolio";
 
 export function Hero() {
@@ -24,7 +25,7 @@ export function Hero() {
         </span>
 
         <h1 className="text-5xl font-bold tracking-tighter text-zinc-950 dark:text-white sm:text-6xl md:text-8xl">
-          {profile.name}
+          <FontCycleText text={profile.name} delay={300} />
         </h1>
         <p className="max-w-2xl text-xl font-light text-zinc-700 dark:text-neutral-200 md:text-3xl">{profile.tagline}</p>
         <p className="max-w-2xl text-base text-zinc-600 dark:text-zinc-400 md:text-lg">{profile.intro}</p>
@@ -57,6 +58,20 @@ export function Hero() {
         </div>
       </motion.div>
 
+      <button
+        type="button"
+        aria-label="Scroll down"
+        onClick={() => {
+          const hero = document.getElementById("top");
+          if (hero) window.scrollTo({ top: hero.getBoundingClientRect().bottom + window.scrollY - 64, behavior: "smooth" });
+        }}
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 p-3 text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+      >
+        {/* Wide, shallow chevron: 4x wider than tall */}
+        <svg viewBox="0 0 48 12" className="h-3 w-12 animate-fade-pulse" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <polyline points="2,2 24,10 46,2" />
+        </svg>
+      </button>
     </AuroraBackground>
   );
 }
