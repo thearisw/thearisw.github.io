@@ -18,8 +18,8 @@ const FONTS = [
   "'Lobster', cursive",
 ];
 
-/** Hold time for each font: 0.2s apiece, then slowing down as it settles. */
-const STEPS = [200, 200, 200, 200, 200, 240, 300, 400];
+/** Hold time for each font: 0.2s apiece for 1s, then slowing down over 1s (250+330+420ms) to settle. */
+const STEPS = [200, 200, 200, 200, 200, 250, 330, 420];
 
 type Props = {
   text: string;
